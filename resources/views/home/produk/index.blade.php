@@ -17,6 +17,7 @@
                 <thead>
                     <tr class="text-white">
                         <th scope="col">No</th>
+                        <th scope="col">Gambar</th>
                         <th scope="col">Jenis</th>
                         <th scope="col">Nama Produk</th>
                         <th scope="col">Harga</th>
@@ -29,6 +30,16 @@
                     <tr>
 
                         <td>{{$loop->iteration}}</td>
+                         <td class="text-center">
+                            @if($produk->gambar)
+                                <img src="{{ asset('storage/' . $produk->gambar) }}"
+                                     alt="Gambar Produk"
+                                     class="rounded"
+                                     style="width: 80px; object-fit: cover;">
+                            @else
+                                <span class="text-muted">Tidak ada gambar</span>
+                            @endif
+                        </td>
                         <td>{{$produk->jenis->nama_jenis}}</td>
                         <td>{{$produk->nama_produk}}</td>
                         <td>Rp.{{  number_format($produk->harga, 0, ',', '.')}}</td>

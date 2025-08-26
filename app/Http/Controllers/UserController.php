@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 use Illuminate\Http\Request;
 
@@ -29,11 +30,17 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        user::create([
-            "name"=> $request->name,
-            "email"=> $request->email,
-            "password"=> bcrypt($request->password),
-            'role'=> $request->role,
+        $request->validate([
+            'email' => 'required|email|unique:users,email',
+            'role' => 'required|string|max:50',
+        ]);
+
+        User::create([
+            'name' => $request->name ?? ($request->role . ' Baru'),
+            'email' => $request->email,
+            'role' => $request->role,
+            'password' => Hash::make('password123'), // default password
+            'must_change_password' => true
         ]);
 
         return redirect('/user')->with('success', 'data berhasil ditambahkan');
@@ -44,7 +51,8 @@ class UserController extends Controller
      */
     public function show(string $id)
     {
-        //
+         $user = User::findOrFail($id);
+        return view('home.user.edit', compact('user'));
     }
 
     /**
@@ -65,7 +73,6 @@ class UserController extends Controller
         $user->update([
             'name'=> $request->name,
             'email'=> $request->email,
-            // 'password'=> bcrypt($request->password),
             'role'=> $request->role,
         ]);
         return redirect('/user');
@@ -80,4 +87,20 @@ class UserController extends Controller
         $user->delete();
         return redirect('/user');
     }
+
+     public function up()
+{
+    Schema::table('users', function (Blueprint $table) {
+        $table->boolean('must_change_password')->default(false);
+    });
 }
+
+public function down()
+{
+    Schema::table('users', function (Blueprint $table) {
+        $table->dropColumn('must_change_password');
+    });
+}
+
+}
+

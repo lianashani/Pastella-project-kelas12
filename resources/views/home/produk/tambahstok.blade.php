@@ -36,7 +36,7 @@
         </div>
 
         <div class="form-floating mb-3">
-            <input required value="{{$produk->stok}}" type="number" class="form-control" id="floatingInput" name="stok"
+            <input required value="{{$produk->stok}}" type="number" class="form-control" min="1" id="floatingInput" name="stok"
                 placeholder="Masukkan Stok">
             <label for="floatingPassword">Stok Produk</label>
         </div>

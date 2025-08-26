@@ -21,12 +21,6 @@
         </div>
 
         <div class="form-floating mb-3">
-            <input required type="password" class="form-control" id="floatingPassword" name="password"
-                placeholder="Password">
-            <label for="floatingPassword">Password</label>
-        </div>
-
-        <div class="form-floating mb-3">
             <select required name="role" class="form-select" id="floatingSelect"
                 aria-label="Floating label select example">
                 <option selected>Pilih</option>

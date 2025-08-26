@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Produk;
 use App\Models\Jenis;
-
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProdukController extends Controller
 {
@@ -14,7 +14,7 @@ class ProdukController extends Controller
      */
     public function index()
     {
-        $produk = produk::all();
+        $produk = Produk::all();
         $jenis = Jenis::all();
         return view("home.produk.index", compact("produk", "jenis"));
     }
@@ -24,7 +24,6 @@ class ProdukController extends Controller
      */
     public function create()
     {
-
         $jenis = Jenis::all();
         return view("home.produk.tambah", compact("jenis"));
     }
@@ -34,11 +33,25 @@ class ProdukController extends Controller
      */
     public function store(Request $request)
     {
-        produk::create([
-           "nama_produk" => $request ->nama_produk,
-           "harga" => $request ->harga,
-           "stok" => $request ->stok,
-           "id_jenis" => $request -> id_jenis,
+        $request->validate([
+            'nama_produk' => 'required|string|max:255',
+            'harga'       => 'required|numeric',
+            'stok'        => 'required|integer|min:1',
+            'id_jenis'    => 'required|exists:jenis,id',
+            'gambar'      => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        $gambarPath = null;
+        if ($request->hasFile('gambar')) {
+            $gambarPath = $request->file('gambar')->store('produk', 'public');
+        }
+
+        Produk::create([
+            "nama_produk" => $request->nama_produk,
+            "harga"       => $request->harga,
+            "stok"        => $request->stok,
+            "id_jenis"    => $request->id_jenis,
+            "gambar"      => $gambarPath,
         ]);
 
         return redirect('/produk');
@@ -54,28 +67,24 @@ class ProdukController extends Controller
 
     public function stokmasuk()
     {
-        $produk = produk::all();
+        $produk = Produk::all();
         $jenis = Jenis::all();
-        return view("home.produk.stokmasuk", data: compact("produk", "jenis"));
+        return view("home.produk.stokmasuk", compact("produk", "jenis"));
     }
 
     public function tambahstok(string $id)
     {
-
-       $produk = produk::find($id);
-       $jenis = Jenis::all();
+        $produk = Produk::find($id);
+        $jenis = Jenis::all();
         return view('home.produk.tambahstok', compact('produk','jenis'));
     }
 
-
     public function simpan(Request $request, string $id)
     {
-        $produk = produk::find($id);
+        $produk = Produk::find($id);
         $produk->update([
-           "stok" => $request -> stok + $produk['stok'] ,
+           "stok" => $request->stok + $produk->stok,
         ]);
-        // ????
-        // $produk->increments('stok', $produk['jumlah']);
         return redirect('/produk');
     }
 
@@ -84,9 +93,8 @@ class ProdukController extends Controller
      */
     public function edit(string $id)
     {
-
-       $produk = produk::find($id);
-       $jenis = Jenis::all();
+        $produk = Produk::find($id);
+        $jenis = Jenis::all();
         return view('home.produk.edit', compact('produk','jenis'));
     }
 
@@ -95,13 +103,33 @@ class ProdukController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $produk = produk::find($id);
-        $produk->update([
-           "nama_produk" => $request ->nama_produk,
-           "harga" => $request ->harga,
-           "stok" => $request ->stok,
-           "id_jenis" => $request ->id_jenis,
+        $request->validate([
+            'nama_produk' => 'required|string|max:255',
+            'harga'       => 'required|numeric',
+            'stok'        => 'required|integer|min:1',
+            'id_jenis'    => 'required|exists:jenis,id',
+            'gambar'      => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
+
+        $produk = Produk::find($id);
+
+        $gambarPath = $produk->gambar;
+        if ($request->hasFile('gambar')) {
+            // hapus gambar lama kalau ada
+            if ($produk->gambar && Storage::disk('public')->exists($produk->gambar)) {
+                Storage::disk('public')->delete($produk->gambar);
+            }
+            $gambarPath = $request->file('gambar')->store('produk', 'public');
+        }
+
+        $produk->update([
+            "nama_produk" => $request->nama_produk,
+            "harga"       => $request->harga,
+            "stok"        => $request->stok,
+            "id_jenis"    => $request->id_jenis,
+            "gambar"      => $gambarPath,
+        ]);
+
         return redirect('/produk');
     }
 
@@ -110,15 +138,17 @@ class ProdukController extends Controller
      */
     public function destroy(string $id)
     {
-        $produk = produk::find($id);
+        $produk = Produk::find($id);
+        if ($produk->gambar && Storage::disk('public')->exists($produk->gambar)) {
+            Storage::disk('public')->delete($produk->gambar);
+        }
         $produk->delete();
         return redirect('/produk');
     }
 
     public function laporanstok()
     {
-        $produk = produk::all();
+        $produk = Produk::all();
         return view('home.produk.laporanstok', compact('produk'));
-
     }
 }

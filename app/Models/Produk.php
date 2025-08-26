@@ -9,16 +9,22 @@ class Produk extends Model
 {
     use HasFactory;
 
-    protected $guarded = [
-        "id",
+    // field yang boleh diisi (termasuk gambar)
+    protected $fillable = [
+        'nama_produk',
+        'harga',
+        'stok',
+        'id_jenis',
+        'gambar',
     ];
 
-    public function jenis() {
-        return $this -> belongsTo(jenis::class, "id_jenis","id");
+    public function jenis()
+    {
+        return $this->belongsTo(Jenis::class, 'id_jenis', 'id');
     }
 
-    public function detailpenjualan() {
-        return $this -> hasMany(detailpenjualan::class, "id_produk","id");
+    public function detailpenjualan()
+    {
+        return $this->hasMany(DetailPenjualan::class, 'id_produk', 'id');
     }
 }
-

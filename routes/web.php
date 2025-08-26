@@ -7,6 +7,7 @@ use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Support\Facades\Auth;
 
@@ -16,6 +17,8 @@ Route::post("/actionLogin", [LoginController::class,"actionLogin"])->name("actio
 Route::get("/logout", [LoginController::class,"actionLogout"])->name("actionLogout");
 Route::middleware('auth')->group(function () {
 Route::get('/', [DashboardController::class,'index']);
+Route::get('/change-password', [ProfileController::class, 'showChangePassword'])->middleware('auth');
+Route::post('/change-password/simpan', [ProfileController::class, 'updatePassword'])->middleware('auth');
 
 //start routes
 Route::get('/user', [UserController::class,'index'])->middleware(RoleMiddleware::class . ':admin');

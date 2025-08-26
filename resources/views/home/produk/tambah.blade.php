@@ -6,8 +6,28 @@
     <div class="bg-secondary rounded h-100 p-4">
         <h2 class="mb-4">Tambah Data Produk</h2>
 
-        <form action="/produk/simpan" method="POST">
+        <form action="/produk/simpan" method="POST"  enctype="multipart/form-data">
         @csrf
+
+         <div class="mb-3">
+                                    <label for="" class="form-label">Gambar</label>
+                                    <input
+                                        type="file"
+                                        class="form-control"
+                                        name="gambar"
+                                        id="gambar"
+                                        aria-describedby="helpId"
+                                        placeholder="Tambahkan gambar"
+                                    />
+
+                                    {{-- //erorr massage from barang --}}
+
+                                    @error('gambar')
+                                    <div class="alert alert-danger mt-2">
+                                        {{$message}}
+                                    </div>
+                                    @enderror
+                                </div>
 
 
         <div class="form-floating mb-3">
@@ -35,7 +55,7 @@
         </div>
 
         <div class="form-floating mb-3">
-            <input required type="number" class="form-control" id="floatingPassword" name="stok"
+            <input required type="number" class="form-control" id="floatingPassword" min="1" name="stok"
                 placeholder="Masukkan Stok">
             <label for="floatingPassword">Stok</label>
         </div>

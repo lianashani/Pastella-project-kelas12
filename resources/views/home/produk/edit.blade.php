@@ -6,8 +6,26 @@
     <div class="bg-secondary rounded h-100 p-4">
         <h2 class="mb-4">Edit Data Produk</h2>
 
-        <form action="/produk/{{$produk->id}}/update" method="POST">
+        <form action="/produk/{{$produk->id}}/update" method="POST"  enctype="multipart/form-data">
         @csrf
+
+        <div class="mb-3">
+                                    <label for="" class="form-label">Gambar</label>
+                                    <input
+                                        value="{{$produk->gambar}}"
+                                        type="file"
+                                        class="form-control"
+                                        name="gambar"
+                                        id="gambar"
+                                        aria-describedby="helpId"
+
+                                    />
+                                    @error('gambar')
+                                    <div class="alert alert-danger mt-2">{{ $message }}
+                                    </div>
+                                    @enderror
+
+                                </div>
 
         <div class="form-floating mb-3">
 
