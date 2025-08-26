@@ -33,7 +33,7 @@
                 <option value="dine-in">Dine-in</option>
                 <option value="take-away">Take Away</option>
             </select>
-            <label for="floatingSelect">Opsi Makanan</label>
+            <label for="floatingSelect">Opsi</label>
         </div>
 
         <div hidden class="form-floating mb-3">
