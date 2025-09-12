@@ -34,13 +34,28 @@
 <div class="container py-4">
     <h2 class="mb-4 text-white">Katalog Produk</h2>
 
-    {{-- Search form --}}
-    <form action="{{ route('katalog.index') }}" method="GET" class="mb-4">
-        <div class="input-group">
-            <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari produk...">
-            <button class="btn btn-primary" type="submit">Cari</button>
+    {{-- Search form with filter --}}
+<form action="{{ route('katalog.index') }}" method="GET" class="mb-4">
+    <div class="row g-2">
+        <div class="col-md-6">
+            <div class="input-group">
+                <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari produk...">
+                <button class="btn btn-primary" type="submit">Cari</button>
+            </div>
         </div>
-    </form>
+        <div class="col-md-4">
+            <select name="jenis" class="form-select" onchange="this.form.submit()">
+                <option value=""> Semua Jenis </option>
+                @foreach ($jenisList as $jenis)
+                    <option value="{{ $jenis->id }}" {{ request('jenis') == $jenis->id ? 'selected' : '' }}>
+                        {{ $jenis->nama_jenis }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+    </div>
+</form>
+
 
     <div class="row">
         @forelse($produkList as $produk) {{-- Pastikan memakai $produkList --}}

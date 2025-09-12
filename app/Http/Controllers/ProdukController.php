@@ -22,14 +22,23 @@ class ProdukController extends Controller
 {
     $query = Produk::with('jenis');
 
-    // Jika ada pencarian
+    // pencarian
     if ($request->has('q') && $request->q != '') {
         $query->where('nama_produk', 'like', '%' . $request->q . '%');
     }
 
     $produkList = $query->orderBy('nama_produk')->get();
 
-    return view('home.produk.katalog', compact('produkList'));
+    // Filter by jenis
+    if ($request->filled('jenis')) {
+        $query->where('id_jenis', $request->jenis);
+    }
+
+    $produkList = $query->get(); // or paginate
+
+    $jenisList = Jenis::all();
+
+    return view('home.produk.katalog', compact('produkList', 'jenisList'));
 }
 
 
