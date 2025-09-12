@@ -1,5 +1,5 @@
 @extends('layouts.master')
-@section('title', 'produk')
+@section('title', 'Produk')
 @section('content')
 
 <div class="container-fluid pt-4 px-4">
@@ -10,8 +10,8 @@
                 <a style="display: inline-block;" href="/produk/tambah" class="btn btn-primary">Tambah Data</a>
                 <a style="display: inline-block;" href="/produk/stokmasuk" class="btn btn-success">Tambah Data Stok</a>
             </div>
-
         </div>
+
         <div class="table-responsive">
             <table class="table table-dark" id="table1">
                 <thead>
@@ -26,9 +26,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ( $produk as $produk )
+                    @foreach ($produk as $produk)
                     <tr>
-
                         <td>{{$loop->iteration}}</td>
                          <td class="text-center">
                             @if($produk->gambar)
@@ -42,21 +41,25 @@
                         </td>
                         <td>{{$produk->jenis->nama_jenis}}</td>
                         <td>{{$produk->nama_produk}}</td>
-                        <td>Rp.{{  number_format($produk->harga, 0, ',', '.')}}</td>
+                        <td>Rp.{{ number_format($produk->harga, 0, ',', '.') }}</td>
                         <td>{{$produk->stok}}</td>
 
                         <td>
+                            @if($produk->stok > 0)
+
+                            @else
+                                <span class="badge bg-danger">Stok Habis</span>
+                            @endif
+
                             <a class="btn btn-sm btn-warning" href="/produk/{{$produk->id}}/edit">Edit</a>
                             <a class="btn btn-sm btn-danger" onclick="return confirm('Yakin menghapus?')" href="/produk/{{$produk->id}}/hapus">Hapus</a>
                         </td>
                     </tr>
-
                     @endforeach
-
                 </tbody>
             </table>
         </div>
     </div>
-
+</div>
 
 @endsection

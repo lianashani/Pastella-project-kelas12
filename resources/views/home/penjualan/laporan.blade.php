@@ -3,38 +3,18 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Pastella</title>
+    <title>Pastella - Laporan Penjualan</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
 
-    <!-- Favicon -->
-    <link href="../../assets/img/favicon.ico" rel="icon">
-
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
-
-    <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <!-- CSS -->
+    <link href="../../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../../assets/css/style.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- Libraries Stylesheet -->
-    <link href="../../assets/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-    <link href="../../assets/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../../assets/lib/simple-datatables/style.css">
-
-
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="../../assets/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Template Stylesheet -->
-    <link href="../../assets/css/style.css" rel="stylesheet">
     <style>
-        @media print{
-            .btn{
-                display:  ;
+        @media print {
+            .no-print {
+                display: none !important;
             }
         }
     </style>
@@ -42,58 +22,90 @@
 
 <body>
     <div class="container-fluid pt-4 px-4">
-        <br>
-        <div class="btn">
-            <a style="display: inline-block;" href="javascript:print()" class="btn btn-success">Cetak Laporan</a>
-             </div>
-             <br>
+        <div class="no-print mb-3">
+            <h3>Laporan Penjualan</h3>
+
+            <!-- Filter Form -->
+            <form method="GET" action="{{ route('penjualan.laporan') }}">
+                <div class="row g-2">
+                    <div class="col-md-3">
+                        <select name="filter" class="form-control" onchange="toggleDateInputs(this.value)">
+                            <option disabled selected>Pilih Filter</option>
+                            <option value="weekly" {{ request('filter') == 'weekly' ? 'selected' : '' }}>Mingguan</option>
+                            <option value="monthly" {{ request('filter') == 'monthly' ? 'selected' : '' }}>Bulanan</option>
+                            <option value="custom" {{ request('filter') == 'custom' ? 'selected' : '' }}>Rentang Waktu</option>
+                        </select>
+                    </div>
+
+                    <!-- 1 input tanggal untuk rentang waktu -->
+                    <div class="col-md-3" id="startDateInput" style="display: none;">
+                        <input type="date" class="form-control" name="start_date" value="{{ request('start_date') }}" placeholder="Dari Tanggal">
+                    </div>
+
+                    <div class="col-md-6">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-funnel-fill"></i> Filter</button>
+                        <a href="{{ route('penjualan.laporan') }}" class="btn btn-secondary">Reset</a>
+                        <button type="button" onclick="window.print()" class="btn btn-success"><i class="bi bi-printer"></i> Cetak</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
         <div class="bg-secondary text-center rounded p-4">
-            <div class="d-flex align-items-center justify-content-between mb-4">
-                <h2 class="mb-0">Laporan Bungeo-ppang</h2>
-            </div>
             <div class="table-responsive">
-                <table class="table table-dark" id="table1">
-                    <thead>
-                        <tr class="text-white">
-                            <th scope="col">No</th>
-                            <th scope="col">User</th>
-                            <th scope="col">Atas Nama</th>
-                            <th scope="col">Total Harga</th>
-                            <th scope="col">Bayar</th>
-                            <th scope="col">Kembalian</th>
-                            <th scope="col">Opsi Makanan</th>
-                            <th scope="col">Tanggal Penjualan</th>
-                            <th scope="col">Aksi</th>
+                <table class="table table-dark table-bordered">
+                    <thead class="text-white">
+                        <tr>
+                            <th>No</th>
+                            <th>User</th>
+                            <th>Atas Nama</th>
+                            <th>Total Harga</th>
+                            <th>Bayar</th>
+                            <th>Kembalian</th>
+                            <th>Tanggal</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach ( $penjualan as $penjualan )
-                        <tr>
-
-                            <td>{{$loop->iteration}}</td>
-                            <td>{{$penjualan->user->name}}</td>
-                            <td>{{$penjualan->atas_nama}}</td>
-                            <td>Rp.{{number_format ($penjualan->total_harga, 0,',','.')}}</td>
-                            <td>Rp.{{number_format ($penjualan->bayar, 0, ',','.')}}</td>
-                            <td>Rp.{{number_format($penjualan->kembali, 0,',','.')}}</td>
-                            <td>{{$penjualan->opsi_makanan}}</td>
-                            <td>{{$penjualan->created_at}}</td>
-                            <td>
-                                @if ($penjualan->total_harga == 0)
-                                <span class="badge bg-danger" >Belum Selesai</span>
-                                @else
-                                <span class="badge bg-success" >Selesai</span>
-                                @endif
-                            </td>
-                        </tr>
-
-                        @endforeach
-
+                        @forelse ($penjualan as $p)
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td>{{ $p->user->name }}</td>
+                                <td>{{ $p->atas_nama }}</td>
+                                <td>Rp{{ number_format($p->total_harga, 0, ',', '.') }}</td>
+                                <td>Rp{{ number_format($p->bayar, 0, ',', '.') }}</td>
+                                <td>Rp{{ number_format($p->kembali, 0, ',', '.') }}</td>
+                                <td>{{ $p->created_at->format('d/m/Y H:i') }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="9" class="text-center">Tidak ada data penjualan.</td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
+
+    <script>
+        // Show/hide date input for custom filter
+        function toggleDateInputs(value) {
+            const startInput = document.getElementById('startDateInput');
+            if (value === 'custom') {
+                startInput.style.display = 'block';
+            } else {
+                startInput.style.display = 'none';
+            }
+        }
+
+        // Initial check on page load
+        window.onload = function () {
+            const selected = "{{ request('filter') }}";
+            if (selected === 'custom') {
+                toggleDateInputs('custom');
+            }
+        };
+    </script>
 </body>
 
 </html>

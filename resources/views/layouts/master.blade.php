@@ -59,6 +59,17 @@
                 </a>
 
             </nav>
+
+            <div class="nav-item">
+                <a class="nav-divnk" href="{{ route('keranjang.index') }}">
+                    🛒 Keranjang
+                    @php $count = count(session('keranjang', [])); @endphp
+                    @if($count)
+                        <span class="badge bg-success">{{ $count }}</span>
+                    @endif
+                </a>
+            </div>
+
             <!-- Navbar End -->
 
 

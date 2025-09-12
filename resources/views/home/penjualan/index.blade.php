@@ -9,11 +9,15 @@
             <div>
                 @if (Auth()->user()->role == 'kasir')
             <a style="display: inline-block;" href="/penjualan/tambah" class="btn btn-primary">Tambah Data</a>
+                        {{-- <a  style="display: inline-block;" href="/pelanggan/sering-beli"><i class="fa fa-users"></i> Pelanggan Sering Beli</a> --}}
+            {{-- <a  style="display: inline-block;" href="/laporan/barang-terlaris"><i class="fa fa-box"></i> Laporan Barang Terlaris</a> --}}
+
             @endif
             @if (Auth()->user()->role == 'admin')
             <a style="display: inline-block;" href="/penjualan/laporan" target="_blank" class="btn btn-success">Laporan Penjualan</a>
             @endif
              </div>
+
         </div>
         <div class="table-responsive">
             <table class="table table-dark" id="table1">
@@ -25,7 +29,7 @@
                         <th scope="col">Total Harga</th>
                         <th scope="col">Bayar</th>
                         <th scope="col">Kembalian</th>
-                        <th scope="col">Opsi Makanan</th>
+                        <th scope="col">Catatan</th>
                         <th scope="col">Tanggal Penjualan</th>
                         <th scope="col">Aksi</th>
                     </tr>
@@ -40,7 +44,7 @@
                         <td>Rp.{{number_format ($penjualan->total_harga, 0,',','.')}}</td>
                         <td>Rp.{{number_format ($penjualan->bayar, 0, ',','.')}}</td>
                         <td>Rp.{{number_format($penjualan->kembali, 0,',','.')}}</td>
-                        <td>{{$penjualan->opsi_makanan}}</td>
+                        <td>{{$penjualan->notes}}</td>
                         <td>{{$penjualan->created_at}}</td>
                         <td>
 

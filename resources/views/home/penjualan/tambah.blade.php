@@ -27,14 +27,10 @@
         </div>
 
         <div class="form-floating mb-3">
-            <select required name="opsi_makanan" class="form-select" id="floatingSelect"
-                aria-label="Floating label select example">
-                <option selected>Pilih</option>
-                <option value="dine-in">Dine-in</option>
-                <option value="take-away">Take Away</option>
-            </select>
-            <label for="floatingSelect">Opsi</label>
+            <input type="text" class="form-control" id="floatingNotes" name="notes" placeholder="Masukkan Catatan (Opsional)">
+            <label for="floatingNotes">Catatan</label>
         </div>
+
 
         <div hidden class="form-floating mb-3">
             <input readonly type="number" class="form-control" id="floatingInput" name="total_harga"

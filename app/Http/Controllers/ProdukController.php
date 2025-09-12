@@ -16,8 +16,22 @@ class ProdukController extends Controller
     {
         $produk = Produk::all();
         $jenis = Jenis::all();
-        return view("home.produk.index", compact("produk", "jenis"));
+        return view("home.produk.index", compact("produk",  "jenis"));
     }
+    public function katalog(Request $request)
+{
+    $query = Produk::with('jenis');
+
+    // Jika ada pencarian
+    if ($request->has('q') && $request->q != '') {
+        $query->where('nama_produk', 'like', '%' . $request->q . '%');
+    }
+
+    $produkList = $query->orderBy('nama_produk')->get();
+
+    return view('home.produk.katalog', compact('produkList'));
+}
+
 
     /**
      * Show the form for creating a new resource.
@@ -62,7 +76,8 @@ class ProdukController extends Controller
      */
     public function show(string $id)
     {
-        //
+         $produk = Produk::with('jenis')->findOrFail($id);
+         return view('home.produk.detail', compact('produk'));
     }
 
     public function stokmasuk()
@@ -151,4 +166,6 @@ class ProdukController extends Controller
         $produk = Produk::all();
         return view('home.produk.laporanstok', compact('produk'));
     }
+
+
 }

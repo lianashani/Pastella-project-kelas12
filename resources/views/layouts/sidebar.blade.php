@@ -27,8 +27,11 @@
                 <a href="/user" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Kelola data user</a>
                 <a href="/jenis" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Kelola data jenis</a>
                 <a href="/produk" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Kelola data produk</a>
+                <a href="/laporan/barang-terlaris" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Kelola data barang terlaris</a>
+                <a href="/pelanggan/sering-beli" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Kelola data pembeli</a>
                 @endif
                 <a href="/penjualan" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Kelola data penjualan</a>
+                <a href="/katalog" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Katalog</a>
 
 
                 {{-- <div class="dropdown-menu bg-transparent border-0">

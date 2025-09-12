@@ -18,7 +18,7 @@ return new class extends Migration
             $table->integer('total_harga');
             $table->integer('bayar');
             $table->integer('kembali');
-            $table->string('opsi_makanan');
+            $table->string('notes');
             $table->timestamps();
         });
     }

@@ -16,16 +16,19 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::create([
-            'name' => 'Salfa',
+            'name' => 'Pemilik toko',
             'email' => 'admin@admin.com',
             'password'=> bcrypt('admin'),
             'role'=> 'admin',
         ]);
         User::create([
-            'name' => 'arka',
+            'name' => 'kasir toko',
             'email' => 'kasir@kasir.com',
             'password'=> bcrypt(value: 'kasir'),
             'role'=> 'kasir',
         ]);
+
+        $this->call(JenisSeeder::class);
+        $this->call(ProdukSeeder::class);
     }
 }

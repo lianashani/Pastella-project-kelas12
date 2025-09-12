@@ -9,16 +9,17 @@ class DetailPenjualan extends Model
 {
     use HasFactory;
 
-    protected $guarded = [
-        "id",
-    ];
+    protected $guarded = ['id'];
 
-    public function penjualan(){
-        return $this->belongsTo(penjualan::class,'id_penjualan','id');
+    // Relasi ke tabel penjualans
+    public function penjualan()
+    {
+        return $this->belongsTo(Penjualan::class, 'id_penjualan', 'id');
     }
 
-    public function produk(){
-        return $this->belongsTo(produk::class,'id_produk','id');
+    // Relasi ke tabel produks
+    public function produk()
+    {
+        return $this->belongsTo(Produk::class, 'id_produk', 'id');
     }
-
 }
